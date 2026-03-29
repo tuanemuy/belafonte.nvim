@@ -10,6 +10,13 @@
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
+        jetbrains-mono-static = pkgs.runCommand "jetbrains-mono-static" {} ''
+          mkdir -p $out/share/fonts/truetype
+          cp ${pkgs.jetbrains-mono}/share/fonts/truetype/JetBrainsMono-Regular.ttf $out/share/fonts/truetype/
+          cp ${pkgs.jetbrains-mono}/share/fonts/truetype/JetBrainsMono-Bold.ttf $out/share/fonts/truetype/
+          cp ${pkgs.jetbrains-mono}/share/fonts/truetype/JetBrainsMono-Italic.ttf $out/share/fonts/truetype/
+          cp ${pkgs.jetbrains-mono}/share/fonts/truetype/JetBrainsMono-BoldItalic.ttf $out/share/fonts/truetype/
+        '';
       in
       {
         devShells.default = pkgs.mkShell {
@@ -24,7 +31,7 @@
           ];
 
           FONTCONFIG_FILE = pkgs.makeFontsConf {
-            fontDirectories = [ pkgs.jetbrains-mono ];
+            fontDirectories = [ jetbrains-mono-static ];
           };
 
           shellHook = ''

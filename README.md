@@ -1,0 +1,149 @@
+# belafonte.nvim
+
+A warm, muted color theme for Neovim inspired by [Belafonte](https://github.com/idleberg/Zissou-iTerm2) by Jan T. Sott. Supports both dark and light variants.
+
+### Dark
+
+![Belafonte Dark](assets/belafonte-dark.png)
+
+### Light
+
+![Belafonte Light](assets/belafonte-light.png)
+
+## Features
+
+- Dark (Night) and Light (Day) variants
+- Treesitter highlight support
+- LSP semantic token support
+- Built-in terminal colors
+- Plugin support: Telescope, nvim-cmp, GitSigns, indent-blankline, Lazy.nvim, Mason
+
+## Requirements
+
+- Neovim >= 0.9.0
+- `termguicolors` enabled
+
+## Installation
+
+### lazy.nvim
+
+```lua
+{
+  "tuanemuy/belafonte.nvim",
+  lazy = false,
+  priority = 1000,
+  config = function()
+    require("belafonte").setup()
+    vim.cmd("colorscheme belafonte")
+  end,
+}
+```
+
+### mini.deps
+
+```lua
+MiniDeps.add({ source = "tuanemuy/belafonte.nvim" })
+require("belafonte").setup()
+vim.cmd("colorscheme belafonte")
+```
+
+### pckr.nvim
+
+```lua
+{ "tuanemuy/belafonte.nvim",
+  config = function()
+    require("belafonte").setup()
+    vim.cmd("colorscheme belafonte")
+  end,
+}
+```
+
+### rocks.nvim
+
+```vim
+:Rocks install belafonte.nvim
+```
+
+Then in your config:
+
+```lua
+require("belafonte").setup()
+vim.cmd("colorscheme belafonte")
+```
+
+### vim-plug
+
+```vim
+Plug 'tuanemuy/belafonte.nvim'
+```
+
+Then in your config:
+
+```lua
+lua require("belafonte").setup()
+colorscheme belafonte
+```
+
+### packer.nvim
+
+```lua
+use {
+  "tuanemuy/belafonte.nvim",
+  config = function()
+    require("belafonte").setup()
+    vim.cmd("colorscheme belafonte")
+  end,
+}
+```
+
+## Configuration
+
+```lua
+require("belafonte").setup({
+  variant = "auto",        -- "auto" | "dark" | "light"
+  terminal_colors = true,  -- set terminal ANSI colors
+})
+```
+
+When `variant` is set to `"auto"`, the theme follows `vim.o.background`. You can switch between variants at runtime:
+
+```vim
+:set background=dark
+:set background=light
+```
+
+## Palette
+
+| Color | Hex | Role |
+|-------|---------|------|
+| ![#20111b](https://placehold.co/16x16/20111b/20111b) | `#20111b` | Black / Dark background |
+| ![#45373c](https://placehold.co/16x16/45373c/45373c) | `#45373c` | Dark gray / Light foreground |
+| ![#5e5252](https://placehold.co/16x16/5e5252/5e5252) | `#5e5252` | Muted gray / Comments |
+| ![#968c83](https://placehold.co/16x16/968c83/968c83) | `#968c83` | Warm gray / Dark foreground |
+| ![#d5ccba](https://placehold.co/16x16/d5ccba/d5ccba) | `#d5ccba` | Beige / Light background |
+| ![#be100e](https://placehold.co/16x16/be100e/be100e) | `#be100e` | Red / Keywords, statements |
+| ![#858162](https://placehold.co/16x16/858162/858162) | `#858162` | Olive / Strings, green |
+| ![#eaa549](https://placehold.co/16x16/eaa549/eaa549) | `#eaa549` | Gold / Functions, types |
+| ![#426a79](https://placehold.co/16x16/426a79/426a79) | `#426a79` | Teal / Imports, modules |
+| ![#97522c](https://placehold.co/16x16/97522c/97522c) | `#97522c` | Burnt orange / Constants |
+| ![#989a9c](https://placehold.co/16x16/989a9c/989a9c) | `#989a9c` | Cool gray / Operators |
+
+## Development
+
+This project uses Nix Flakes for a reproducible development environment.
+
+```sh
+nix develop
+selene lua/ colors/          # lint
+stylua --check lua/ colors/  # format check
+stylua lua/ colors/          # auto format
+bash extras/generate-images.sh  # regenerate preview images
+```
+
+## Credits
+
+Color palette by [Jan T. Sott](https://github.com/idleberg) — originally part of the [Zissou](https://github.com/idleberg/Zissou-iTerm2) theme collection (CC BY-SA 4.0).
+
+## License
+
+CC BY-SA 4.0

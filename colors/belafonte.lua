@@ -1,0 +1,1 @@
+require("belafonte").load()

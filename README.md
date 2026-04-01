@@ -33,7 +33,6 @@ A warm, muted color theme for Neovim inspired by [Belafonte](https://github.com/
   lazy = false,
   priority = 1000,
   config = function()
-    require("belafonte").setup()
     vim.cmd("colorscheme belafonte")
   end,
 }
@@ -43,7 +42,6 @@ A warm, muted color theme for Neovim inspired by [Belafonte](https://github.com/
 
 ```lua
 MiniDeps.add({ source = "tuanemuy/belafonte.nvim" })
-require("belafonte").setup()
 vim.cmd("colorscheme belafonte")
 ```
 
@@ -52,7 +50,6 @@ vim.cmd("colorscheme belafonte")
 ```lua
 { "tuanemuy/belafonte.nvim",
   config = function()
-    require("belafonte").setup()
     vim.cmd("colorscheme belafonte")
   end,
 }
@@ -66,9 +63,8 @@ vim.cmd("colorscheme belafonte")
 
 Then in your config:
 
-```lua
-require("belafonte").setup()
-vim.cmd("colorscheme belafonte")
+```vim
+colorscheme belafonte
 ```
 
 ### vim-plug
@@ -79,8 +75,7 @@ Plug 'tuanemuy/belafonte.nvim'
 
 Then in your config:
 
-```lua
-lua require("belafonte").setup()
+```vim
 colorscheme belafonte
 ```
 
@@ -90,7 +85,6 @@ colorscheme belafonte
 use {
   "tuanemuy/belafonte.nvim",
   config = function()
-    require("belafonte").setup()
     vim.cmd("colorscheme belafonte")
   end,
 }
@@ -98,11 +92,14 @@ use {
 
 ## Configuration
 
+`setup()` is optional. Call it before `colorscheme belafonte` only if you need to change defaults:
+
 ```lua
 require("belafonte").setup({
   variant = "auto",        -- "auto" | "dark" | "light"
   terminal_colors = true,  -- set terminal ANSI colors
 })
+vim.cmd("colorscheme belafonte")
 ```
 
 When `variant` is set to `"auto"`, the theme follows `vim.o.background`. You can switch between variants at runtime:

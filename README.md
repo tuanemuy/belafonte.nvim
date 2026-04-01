@@ -120,7 +120,8 @@ When `variant` is set to `"auto"`, the theme follows `vim.o.background`. You can
 | ![#d5ccba](https://placehold.co/16x16/d5ccba/d5ccba) | `#d5ccba` | Beige / Light background |
 | ![#be100e](https://placehold.co/16x16/be100e/be100e) | `#be100e` | Red / Keywords, statements |
 | ![#858162](https://placehold.co/16x16/858162/858162) | `#858162` | Olive / Strings, green |
-| ![#eaa549](https://placehold.co/16x16/eaa549/eaa549) | `#eaa549` | Gold / Functions, types |
+| ![#eaa549](https://placehold.co/16x16/eaa549/eaa549) | `#eaa549` | Gold / Functions, types (dark) |
+| ![#d08b30](https://placehold.co/16x16/d08b30/d08b30) | `#d08b30` | Gold / Functions, types (light) |
 | ![#426a79](https://placehold.co/16x16/426a79/426a79) | `#426a79` | Teal / Imports, modules |
 | ![#97522c](https://placehold.co/16x16/97522c/97522c) | `#97522c` | Burnt orange / Constants |
 | ![#989a9c](https://placehold.co/16x16/989a9c/989a9c) | `#989a9c` | Cool gray / Operators |
